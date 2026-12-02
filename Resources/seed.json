@@ -1,0 +1,66 @@
+{
+	"$comment": "Seed data extracted verbatim from the FileMaker sample 適格請求書発行事業者登録番号確認App.fmp12 (Claris jpapps app0122, sample by 株式会社イエスウィキャン). FileMaker audit columns (作成情報タイムスタンプ/作成者/修正情報タイムスタンプ/修正者) are dropped on purpose -- see PORT_NOTES.md. The Util.Logo container field is not extractable from .fmp12 and stays empty. アプリケーションID is empty in the source on purpose: the user registers their own Web-API application ID.",
+	"partners": [
+		{
+			"fmUUID": "6B62BC7E-FF6A-9B45-B0A3-D98740C4AFA1",
+			"code": "0001",
+			"name": "株式会社東京みなと不動産",
+			"postalCode": "104-0031",
+			"address1": "東京都中央区京橋10-10-10",
+			"address2": "",
+			"phone": "03-1111-2222",
+			"fax": "",
+			"invoiceNumber": "",
+			"registrationDate": "2023-10-01",
+			"updateDate": null,
+			"cancelDate": null,
+			"expiredDate": null,
+			"registrationStatus": "有"
+		},
+		{
+			"fmUUID": "1B10AB24-3DED-0C49-B245-2DA29A8121BC",
+			"code": "0002",
+			"name": "有限会社北青山商事",
+			"postalCode": "107-0051",
+			"address1": "東京都港区北青山77-7-7",
+			"address2": "",
+			"phone": "03-9876-5432",
+			"fax": "",
+			"invoiceNumber": "",
+			"registrationDate": null,
+			"updateDate": null,
+			"cancelDate": null,
+			"expiredDate": null,
+			"registrationStatus": ""
+		},
+		{
+			"fmUUID": "7256E86D-CFC8-FC47-BA0E-79213929B1C0",
+			"code": "0003",
+			"name": "YWC株式会社",
+			"postalCode": "150-0001",
+			"address1": "東京都渋谷区神宮前55-55-55",
+			"address2": "",
+			"phone": "03-1234-5678",
+			"fax": "",
+			"invoiceNumber": "",
+			"registrationDate": null,
+			"updateDate": null,
+			"cancelDate": null,
+			"expiredDate": null,
+			"registrationStatus": "無"
+		}
+	],
+	"appInfo": [
+		{
+			"fmUUID": "BD4617FE-32D1-EE4E-949D-3CA48F8AE634",
+			"applicationID": "",
+			"corporateNumber": "",
+			"corporateName": ""
+		}
+	],
+	"util": [
+		{
+			"fmUUID": "9AB6EDF4-A96A-4FFC-A2D7-D07EEA0F8F30"
+		}
+	]
+}

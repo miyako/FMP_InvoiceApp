@@ -1,0 +1,90 @@
+{
+	"$4d": {
+		"version": "1",
+		"kind": "form"
+	},
+	"windowSizingX": "fixed",
+	"windowSizingY": "fixed",
+	"windowMinWidth": 520,
+	"windowMinHeight": 340,
+	"windowMaxWidth": 520,
+	"windowMaxHeight": 340,
+	"colorScheme": "light",
+	"rightMargin": 0,
+	"bottomMargin": 0,
+	"events": [],
+	"windowTitle": "このAppについて",
+	"destination": "detailScreen",
+	"method": "method.4dm",
+	"pages": [
+		{
+			"objects": {
+				"bgRect": {
+					"type": "rectangle",
+					"left": 0,
+					"top": 0,
+					"width": 520,
+					"height": 340,
+					"fill": "#FEFEFE",
+					"stroke": "transparent",
+					"strokeWidth": 0
+				}
+			}
+		},
+		{
+			"objects": {
+				"headerRect": {
+					"type": "rectangle",
+					"left": 0,
+					"top": 0,
+					"width": 520,
+					"height": 60,
+					"fill": "#3F5F8F",
+					"stroke": "transparent",
+					"strokeWidth": 0
+				},
+				"tTitle": {
+					"type": "text",
+					"text": "このAppについて",
+					"left": 24,
+					"top": 16,
+					"width": 300,
+					"height": 28,
+					"fontSize": 18,
+					"fontWeight": "bold",
+					"stroke": "#FFFFFF",
+					"verticalAlign": "middle"
+				},
+				"tBody": {
+					"type": "text",
+					"text": "適格請求書発行事業者登録番号確認App\n\n4D移植版（Claris FileMaker サンプルApp0122より）。\n原作：株式会社イエスウィキャン（ClarisサンプルApp）\n\n登録番号（T＋13桁）から 適格請求書発行事業者 の登録情報を\n国税庁 適格請求書発行事業者公表システム Web-API機能 で確認します。",
+					"left": 24,
+					"top": 80,
+					"width": 470,
+					"height": 130,
+					"fontSize": 12,
+					"stroke": "#2B3A55"
+				},
+				"tAttribution": {
+					"type": "text",
+					"text": "このサービスは、適格請求書発行事業者公表システムWeb-API機能を利用して取得した情報をもとに作成しているが、サービスの内容は国税庁によって保証されたものではない",
+					"left": 24,
+					"top": 220,
+					"width": 470,
+					"height": 60,
+					"fontSize": 10,
+					"stroke": "#6B7280"
+				},
+				"btnClose": {
+					"type": "button",
+					"text": "閉じる",
+					"left": 404,
+					"top": 292,
+					"width": 90,
+					"height": 28,
+					"action": "accept"
+				}
+			}
+		}
+	]
+}

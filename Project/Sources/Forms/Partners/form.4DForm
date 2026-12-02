@@ -1,0 +1,509 @@
+{
+	"$4d": {
+		"version": "1",
+		"kind": "form"
+	},
+	"windowSizingX": "fixed",
+	"windowSizingY": "fixed",
+	"windowMinWidth": 960,
+	"windowMinHeight": 620,
+	"windowMaxWidth": 960,
+	"windowMaxHeight": 620,
+	"colorScheme": "light",
+	"rightMargin": 0,
+	"bottomMargin": 0,
+	"events": ["onLoad"],
+	"windowTitle": "取引先情報",
+	"destination": "detailScreen",
+	"method": "method.4dm",
+	"pages": [
+		{
+			"objects": {
+				"bgRect": {
+					"type": "rectangle",
+					"left": 0,
+					"top": 0,
+					"width": 960,
+					"height": 620,
+					"fill": "#FEFEFE",
+					"stroke": "transparent",
+					"strokeWidth": 0
+				}
+			}
+		},
+		{
+			"objects": {
+				"headerRect": {
+					"type": "rectangle",
+					"left": 0,
+					"top": 0,
+					"width": 960,
+					"height": 60,
+					"fill": "#3F5F8F",
+					"stroke": "transparent",
+					"strokeWidth": 0
+				},
+				"tTitle": {
+					"type": "text",
+					"text": "取引先情報",
+					"left": 24,
+					"top": 16,
+					"width": 300,
+					"height": 28,
+					"fontSize": 18,
+					"fontWeight": "bold",
+					"stroke": "#FFFFFF",
+					"verticalAlign": "middle"
+				},
+				"btnClose": {
+					"type": "button",
+					"style": "flat",
+					"text": "閉じる",
+					"left": 880,
+					"top": 18,
+					"width": 60,
+					"height": 26,
+					"stroke": "#FFFFFF",
+					"borderStyle": "none",
+					"action": "accept",
+					"method": "ObjectMethods/btnClose.4dm",
+					"events": ["onClick"]
+				},
+				"searchField": {
+					"type": "input",
+					"dataSource": "Form.search",
+					"dataSourceTypeHint": "text",
+					"placeholder": "検索（取引先名・コード）",
+					"left": 20,
+					"top": 76,
+					"width": 300,
+					"height": 24,
+					"method": "ObjectMethods/searchField.4dm",
+					"events": ["onDataChange"]
+				},
+				"lbPartners": {
+					"type": "listbox",
+					"dataSource": "Form.partners",
+					"resizingMode": "legacy",
+					"currentItemSource": "Form.partner",
+					"left": 20,
+					"top": 112,
+					"width": 300,
+					"height": 476,
+					"method": "ObjectMethods/lbPartners.4dm",
+					"events": ["onSelectionChange"],
+					"columns": [
+						{
+							"name": "colCode",
+							"dataSource": "This.code",
+							"width": 60,
+							"minWidth": 50,
+							"truncateMode": "none",
+							"header": {
+								"name": "hdrCode",
+								"text": "コード",
+								"truncateMode": "none"
+							}
+						},
+						{
+							"name": "colName",
+							"dataSource": "This.name",
+							"width": 170,
+							"minWidth": 100,
+							"truncateMode": "none",
+							"header": {
+								"name": "hdrName",
+								"text": "取引先名",
+								"truncateMode": "none"
+							}
+						},
+						{
+							"name": "colStatus",
+							"dataSource": "This.registrationStatus",
+							"width": 55,
+							"minWidth": 40,
+							"truncateMode": "none",
+							"header": {
+								"name": "hdrStatus",
+								"text": "登録状況",
+								"truncateMode": "none"
+							}
+						}
+					]
+				},
+				"btnNew": {
+					"type": "button",
+					"text": "新規",
+					"left": 20,
+					"top": 592,
+					"width": 70,
+					"height": 26,
+					"method": "ObjectMethods/btnNew.4dm",
+					"events": ["onClick"]
+				},
+				"btnDelete": {
+					"type": "button",
+					"text": "削除",
+					"left": 96,
+					"top": 592,
+					"width": 70,
+					"height": 26,
+					"method": "ObjectMethods/btnDelete.4dm",
+					"events": ["onClick"]
+				},
+				"grpBasic": {
+					"type": "groupBox",
+					"text": "基本情報",
+					"left": 340,
+					"top": 76,
+					"width": 600,
+					"height": 196,
+					"titleAppearance": "inverted"
+				},
+				"tCode": {
+					"type": "text",
+					"text": "コード",
+					"left": 356,
+					"top": 100,
+					"width": 96,
+					"height": 20,
+					"stroke": "#2B3A55",
+					"verticalAlign": "middle"
+				},
+				"inCode": {
+					"type": "input",
+					"dataSource": "Form.partner.code",
+					"dataSourceTypeHint": "text",
+					"left": 456,
+					"top": 98,
+					"width": 200,
+					"height": 24
+				},
+				"tName": {
+					"type": "text",
+					"text": "取引先名",
+					"left": 356,
+					"top": 124,
+					"width": 96,
+					"height": 20,
+					"stroke": "#2B3A55",
+					"verticalAlign": "middle"
+				},
+				"inName": {
+					"type": "input",
+					"dataSource": "Form.partner.name",
+					"dataSourceTypeHint": "text",
+					"left": 456,
+					"top": 122,
+					"width": 460,
+					"height": 24
+				},
+				"tPostal": {
+					"type": "text",
+					"text": "郵便番号",
+					"left": 356,
+					"top": 148,
+					"width": 96,
+					"height": 20,
+					"stroke": "#2B3A55",
+					"verticalAlign": "middle"
+				},
+				"inPostal": {
+					"type": "input",
+					"dataSource": "Form.partner.postalCode",
+					"dataSourceTypeHint": "text",
+					"left": 456,
+					"top": 146,
+					"width": 200,
+					"height": 24
+				},
+				"tAddress1": {
+					"type": "text",
+					"text": "所在地1",
+					"left": 356,
+					"top": 172,
+					"width": 96,
+					"height": 20,
+					"stroke": "#2B3A55",
+					"verticalAlign": "middle"
+				},
+				"inAddress1": {
+					"type": "input",
+					"dataSource": "Form.partner.address1",
+					"dataSourceTypeHint": "text",
+					"left": 456,
+					"top": 170,
+					"width": 460,
+					"height": 24
+				},
+				"tAddress2": {
+					"type": "text",
+					"text": "所在地2",
+					"left": 356,
+					"top": 196,
+					"width": 96,
+					"height": 20,
+					"stroke": "#2B3A55",
+					"verticalAlign": "middle"
+				},
+				"inAddress2": {
+					"type": "input",
+					"dataSource": "Form.partner.address2",
+					"dataSourceTypeHint": "text",
+					"left": 456,
+					"top": 194,
+					"width": 460,
+					"height": 24
+				},
+				"tPhone": {
+					"type": "text",
+					"text": "TEL",
+					"left": 356,
+					"top": 220,
+					"width": 96,
+					"height": 20,
+					"stroke": "#2B3A55",
+					"verticalAlign": "middle"
+				},
+				"inPhone": {
+					"type": "input",
+					"dataSource": "Form.partner.phone",
+					"dataSourceTypeHint": "text",
+					"left": 456,
+					"top": 218,
+					"width": 200,
+					"height": 24
+				},
+				"tFax": {
+					"type": "text",
+					"text": "FAX",
+					"left": 356,
+					"top": 244,
+					"width": 96,
+					"height": 20,
+					"stroke": "#2B3A55",
+					"verticalAlign": "middle"
+				},
+				"inFax": {
+					"type": "input",
+					"dataSource": "Form.partner.fax",
+					"dataSourceTypeHint": "text",
+					"left": 456,
+					"top": 242,
+					"width": 200,
+					"height": 24
+				},
+				"grpInvoice": {
+					"type": "groupBox",
+					"text": "適格請求書発行事業者登録状況",
+					"left": 340,
+					"top": 288,
+					"width": 600,
+					"height": 246
+				},
+				"tNumber": {
+					"type": "text",
+					"text": "登録番号",
+					"left": 356,
+					"top": 316,
+					"width": 90,
+					"height": 20,
+					"stroke": "#2B3A55",
+					"verticalAlign": "middle"
+				},
+				"tPrefix": {
+					"type": "text",
+					"text": "T",
+					"left": 456,
+					"top": 316,
+					"width": 14,
+					"height": 22,
+					"stroke": "#2B3A55",
+					"verticalAlign": "middle"
+				},
+				"inNumber": {
+					"type": "input",
+					"dataSource": "Form.numberInput",
+					"dataSourceTypeHint": "text",
+					"placeholder": "13桁の数字",
+					"left": 474,
+					"top": 314,
+					"width": 180,
+					"height": 24
+				},
+				"btnCheck": {
+					"type": "button",
+					"text": "確認",
+					"left": 664,
+					"top": 312,
+					"width": 80,
+					"height": 26,
+					"method": "ObjectMethods/btnCheck.4dm",
+					"events": ["onClick"]
+				},
+				"tStatus": {
+					"type": "input",
+					"dataSource": "Form.statusText",
+					"dataSourceTypeHint": "text",
+					"enterable": false,
+					"borderStyle": "none",
+					"hideFocusRing": true,
+					"left": 356,
+					"top": 346,
+					"width": 568,
+					"height": 20,
+					"fontSize": 11,
+					"stroke": "#8A5A00"
+				},
+				"tRegDate": {
+					"type": "text",
+					"text": "登録日",
+					"left": 356,
+					"top": 380,
+					"width": 90,
+					"height": 20,
+					"stroke": "#2B3A55",
+					"verticalAlign": "middle"
+				},
+				"inRegDate": {
+					"type": "input",
+					"dataSource": "Form.partner.registrationDate",
+					"dataSourceTypeHint": "date",
+					"dateFormat": "systemShort blankIfNull",
+					"enterable": false,
+					"hideFocusRing": true,
+					"borderStyle": "none",
+					"left": 456,
+					"top": 378,
+					"width": 140,
+					"height": 22
+				},
+				"tUpdDate": {
+					"type": "text",
+					"text": "更新日",
+					"left": 356,
+					"top": 404,
+					"width": 90,
+					"height": 20,
+					"stroke": "#2B3A55",
+					"verticalAlign": "middle"
+				},
+				"inUpdDate": {
+					"type": "input",
+					"dataSource": "Form.partner.updateDate",
+					"dataSourceTypeHint": "date",
+					"dateFormat": "systemShort blankIfNull",
+					"enterable": false,
+					"hideFocusRing": true,
+					"borderStyle": "none",
+					"left": 456,
+					"top": 402,
+					"width": 140,
+					"height": 22
+				},
+				"tCanDate": {
+					"type": "text",
+					"text": "取消日",
+					"left": 356,
+					"top": 428,
+					"width": 90,
+					"height": 20,
+					"stroke": "#2B3A55",
+					"verticalAlign": "middle"
+				},
+				"inCanDate": {
+					"type": "input",
+					"dataSource": "Form.partner.cancelDate",
+					"dataSourceTypeHint": "date",
+					"dateFormat": "systemShort blankIfNull",
+					"enterable": false,
+					"hideFocusRing": true,
+					"borderStyle": "none",
+					"left": 456,
+					"top": 426,
+					"width": 140,
+					"height": 22
+				},
+				"tExpDate": {
+					"type": "text",
+					"text": "失効日",
+					"left": 356,
+					"top": 452,
+					"width": 90,
+					"height": 20,
+					"stroke": "#2B3A55",
+					"verticalAlign": "middle"
+				},
+				"inExpDate": {
+					"type": "input",
+					"dataSource": "Form.partner.expiredDate",
+					"dataSourceTypeHint": "date",
+					"dateFormat": "systemShort blankIfNull",
+					"enterable": false,
+					"hideFocusRing": true,
+					"borderStyle": "none",
+					"left": 456,
+					"top": 450,
+					"width": 140,
+					"height": 22
+				},
+				"tRegStatus": {
+					"type": "text",
+					"text": "登録状況",
+					"left": 356,
+					"top": 484,
+					"width": 90,
+					"height": 20,
+					"stroke": "#2B3A55",
+					"verticalAlign": "middle"
+				},
+				"inRegStatus": {
+					"type": "input",
+					"dataSource": "Form.partner.registrationStatus",
+					"dataSourceTypeHint": "text",
+					"enterable": false,
+					"hideFocusRing": true,
+					"borderStyle": "none",
+					"fontWeight": "bold",
+					"left": 456,
+					"top": 482,
+					"width": 80,
+					"height": 22
+				},
+				"tNameMatch": {
+					"type": "text",
+					"text": "会社名照合",
+					"left": 560,
+					"top": 484,
+					"width": 90,
+					"height": 20,
+					"stroke": "#2B3A55",
+					"verticalAlign": "middle"
+				},
+				"inNameMatch": {
+					"type": "input",
+					"dataSource": "Form.matchText",
+					"dataSourceTypeHint": "text",
+					"enterable": false,
+					"hideFocusRing": true,
+					"borderStyle": "none",
+					"fontWeight": "bold",
+					"left": 656,
+					"top": 482,
+					"width": 120,
+					"height": 22
+				},
+				"btnSave": {
+					"type": "button",
+					"text": "保存",
+					"left": 340,
+					"top": 550,
+					"width": 90,
+					"height": 28,
+					"method": "ObjectMethods/btnSave.4dm",
+					"events": ["onClick"]
+				}
+			}
+		}
+	]
+}

@@ -1,0 +1,5 @@
+{
+	"$comment": "Port of the Claris FileMaker sample app 適格請求書発行事業者登録番号確認 (app0122) to 4D. compatibilityVersion 2102 = 21.2 LTS.",
+	"compatibilityVersion": 2102,
+	"tokenizedText": false
+}

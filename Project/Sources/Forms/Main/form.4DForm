@@ -1,0 +1,209 @@
+{
+	"$4d": {
+		"version": "1",
+		"kind": "form"
+	},
+	"windowSizingX": "fixed",
+	"windowSizingY": "fixed",
+	"windowMinWidth": 640,
+	"windowMinHeight": 420,
+	"windowMaxWidth": 640,
+	"windowMaxHeight": 420,
+	"colorScheme": "light",
+	"rightMargin": 0,
+	"bottomMargin": 0,
+	"events": ["onLoad"],
+	"windowTitle": "適格請求書発行事業者登録番号確認",
+	"destination": "detailScreen",
+	"method": "method.4dm",
+	"pages": [
+		{
+			"objects": {
+				"bgRect": {
+					"type": "rectangle",
+					"left": 0,
+					"top": 0,
+					"width": 640,
+					"height": 420,
+					"fill": "#FEFEFE",
+					"stroke": "transparent",
+					"strokeWidth": 0
+				}
+			}
+		},
+		{
+			"objects": {
+				"headerRect": {
+					"type": "rectangle",
+					"left": 0,
+					"top": 0,
+					"width": 640,
+					"height": 88,
+					"fill": "#3F5F8F",
+					"stroke": "transparent",
+					"strokeWidth": 0
+				},
+				"tTitle": {
+					"type": "text",
+					"text": "適格請求書発行事業者登録番号確認",
+					"left": 24,
+					"top": 18,
+					"width": 420,
+					"height": 28,
+					"fontSize": 20,
+					"fontWeight": "bold",
+					"stroke": "#FFFFFF",
+					"verticalAlign": "middle"
+				},
+				"tSubtitle": {
+					"type": "text",
+					"text": "INVOICE 登録番号チェック",
+					"left": 24,
+					"top": 52,
+					"width": 300,
+					"height": 20,
+					"fontSize": 12,
+					"stroke": "#DCE4F0",
+					"verticalAlign": "middle"
+				},
+				"btnAbout": {
+					"type": "button",
+					"style": "flat",
+					"text": "About",
+					"left": 500,
+					"top": 14,
+					"width": 44,
+					"height": 24,
+					"stroke": "#FFFFFF",
+					"borderStyle": "none",
+					"method": "ObjectMethods/btnAbout.4dm",
+					"events": ["onClick"]
+				},
+				"btnInfo": {
+					"type": "button",
+					"style": "flat",
+					"text": "Info",
+					"left": 548,
+					"top": 14,
+					"width": 40,
+					"height": 24,
+					"stroke": "#FFFFFF",
+					"borderStyle": "none",
+					"method": "ObjectMethods/btnInfo.4dm",
+					"events": ["onClick"]
+				},
+				"btnSettings": {
+					"type": "button",
+					"style": "flat",
+					"text": "設定",
+					"left": 592,
+					"top": 14,
+					"width": 36,
+					"height": 24,
+					"stroke": "#FFFFFF",
+					"borderStyle": "none",
+					"method": "ObjectMethods/btnSettings.4dm",
+					"events": ["onClick"]
+				},
+				"card1": {
+					"type": "rectangle",
+					"left": 40,
+					"top": 130,
+					"width": 270,
+					"height": 220,
+					"fill": "#F5F7FA",
+					"stroke": "#D0D7E2",
+					"strokeWidth": 1,
+					"borderRadius": 12
+				},
+				"tCard1Title": {
+					"type": "text",
+					"text": "取引先情報",
+					"left": 64,
+					"top": 152,
+					"width": 220,
+					"height": 26,
+					"fontSize": 16,
+					"fontWeight": "bold",
+					"stroke": "#2B3A55"
+				},
+				"tCard1Desc": {
+					"type": "text",
+					"text": "取引先情報を管理します。\n適格請求書発行事業者登録番号を元に登録状況を確認できます。",
+					"left": 64,
+					"top": 186,
+					"width": 222,
+					"height": 80,
+					"fontSize": 12,
+					"stroke": "#4A5568"
+				},
+				"btnPartners": {
+					"type": "button",
+					"text": "Go >",
+					"left": 64,
+					"top": 288,
+					"width": 120,
+					"height": 32,
+					"method": "ObjectMethods/btnPartners.4dm",
+					"events": ["onClick"]
+				},
+				"card2": {
+					"type": "rectangle",
+					"left": 330,
+					"top": 130,
+					"width": 270,
+					"height": 220,
+					"fill": "#F5F7FA",
+					"stroke": "#D0D7E2",
+					"strokeWidth": 1,
+					"borderRadius": 12
+				},
+				"tCard2Title": {
+					"type": "text",
+					"text": "API登録情報",
+					"left": 354,
+					"top": 152,
+					"width": 220,
+					"height": 26,
+					"fontSize": 16,
+					"fontWeight": "bold",
+					"stroke": "#2B3A55"
+				},
+				"tCard2Desc": {
+					"type": "text",
+					"text": "アプリケーションIDを登録します。\n国税庁 適格請求書発行事業者公表サイト Web-API機能 に必要です。",
+					"left": 354,
+					"top": 186,
+					"width": 222,
+					"height": 80,
+					"fontSize": 12,
+					"stroke": "#4A5568"
+				},
+				"btnApi": {
+					"type": "button",
+					"text": "Go >",
+					"left": 354,
+					"top": 288,
+					"width": 120,
+					"height": 32,
+					"method": "ObjectMethods/btnApi.4dm",
+					"events": ["onClick"]
+				},
+				"tLogin": {
+					"type": "input",
+					"dataSource": "Form.loginInfo",
+					"dataSourceTypeHint": "text",
+					"enterable": false,
+					"borderStyle": "none",
+					"hideFocusRing": true,
+					"left": 24,
+					"top": 380,
+					"width": 300,
+					"height": 20,
+					"fontSize": 11,
+					"stroke": "#6B7280"
+				}
+			}
+		}
+	]
+}
