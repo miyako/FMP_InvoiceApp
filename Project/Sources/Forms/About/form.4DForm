@@ -82,7 +82,9 @@
 					"top": 292,
 					"width": 90,
 					"height": 28,
-					"action": "accept"
+					"action": "accept",
+					"style": "flat",
+					"stroke": "#2B3A55"
 				}
 			}
 		}

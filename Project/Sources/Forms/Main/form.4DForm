@@ -12,7 +12,9 @@
 	"colorScheme": "light",
 	"rightMargin": 0,
 	"bottomMargin": 0,
-	"events": ["onLoad"],
+	"events": [
+		"onLoad"
+	],
 	"windowTitle": "適格請求書発行事業者登録番号確認",
 	"destination": "detailScreen",
 	"method": "method.4dm",
@@ -68,42 +70,45 @@
 				},
 				"btnAbout": {
 					"type": "button",
-					"style": "flat",
+					"style": "toolbar",
 					"text": "About",
 					"left": 500,
 					"top": 14,
 					"width": 44,
 					"height": 24,
 					"stroke": "#FFFFFF",
-					"borderStyle": "none",
 					"method": "ObjectMethods/btnAbout.4dm",
-					"events": ["onClick"]
+					"events": [
+						"onClick"
+					]
 				},
 				"btnInfo": {
 					"type": "button",
-					"style": "flat",
+					"style": "toolbar",
 					"text": "Info",
 					"left": 548,
 					"top": 14,
 					"width": 40,
 					"height": 24,
 					"stroke": "#FFFFFF",
-					"borderStyle": "none",
 					"method": "ObjectMethods/btnInfo.4dm",
-					"events": ["onClick"]
+					"events": [
+						"onClick"
+					]
 				},
 				"btnSettings": {
 					"type": "button",
-					"style": "flat",
+					"style": "toolbar",
 					"text": "設定",
 					"left": 592,
 					"top": 14,
 					"width": 36,
 					"height": 24,
 					"stroke": "#FFFFFF",
-					"borderStyle": "none",
 					"method": "ObjectMethods/btnSettings.4dm",
-					"events": ["onClick"]
+					"events": [
+						"onClick"
+					]
 				},
 				"card1": {
 					"type": "rectangle",
@@ -145,7 +150,11 @@
 					"width": 120,
 					"height": 32,
 					"method": "ObjectMethods/btnPartners.4dm",
-					"events": ["onClick"]
+					"events": [
+						"onClick"
+					],
+					"style": "flat",
+					"stroke": "#2B3A55"
 				},
 				"card2": {
 					"type": "rectangle",
@@ -187,7 +196,11 @@
 					"width": 120,
 					"height": 32,
 					"method": "ObjectMethods/btnApi.4dm",
-					"events": ["onClick"]
+					"events": [
+						"onClick"
+					],
+					"style": "flat",
+					"stroke": "#2B3A55"
 				},
 				"tLogin": {
 					"type": "input",
@@ -201,7 +214,8 @@
 					"width": 300,
 					"height": 20,
 					"fontSize": 11,
-					"stroke": "#6B7280"
+					"stroke": "#6B7280",
+					"multiline": "no"
 				}
 			}
 		}

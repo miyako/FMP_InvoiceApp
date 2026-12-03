@@ -102,3 +102,29 @@ even where other tooling in the same environment was not.)
 - The whole-project compile came back clean after the CONFIRM fix; the
   `Form.*`-bound dataSources needed no `Compiler_*` declarations because
   every dynamic value is a `Form` property, not a process variable.
+
+## UI pass (after first live review)
+
+- **`flat` + `borderStyle:"none"` buttons paint a white pill** in the light
+  scheme: the header buttons (white `stroke` labels on the blue band)
+  rendered as white rectangles with invisible white labels — OCR of the
+  capture read everything on the form *except* the button labels, and the
+  pixel histogram of the button crops was ~91 % white where the blue band
+  should show. Fix: `style:"toolbar"` (transparent background, plain text
+  until hovered) — the labels then render white-on-blue and OCR finds
+  them. Default-style buttons rendered near-white with a barely visible
+  label on the same build; explicit styling (`flat` + dark `stroke` for
+  secondaries, `regular` + `defaultButton:true` for primaries) gives
+  guaranteed contrast.
+- **A single-line input accepts Return unless `multiline:"no"`** — the
+  `"automatic"` default lets a short field wrap/accept line breaks; every
+  input in the port now sets it explicitly.
+- **Rows of inputs stacked at exactly the input height read as one merged
+  area** (and focus rings overlap the neighbours): 基本情報 rows were at a
+  24 px pitch with 24 px-tall inputs — zero gap. Re-spaced to a 26 px
+  pitch with 22 px inputs.
+- Re-found the hard way: an entity-selection list box without
+  `"listboxType":"collection"` stays **empty with no error** (documented
+  in the 4dform skill; the capture showed headers and grid lines but no
+  rows). Now set, plus `rowHeight`, `verticalAlign:"middle"` and
+  `enterable:false` on the display columns.
