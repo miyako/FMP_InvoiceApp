@@ -372,7 +372,8 @@
 					"events": [
 						"onClick"
 					],
-					"defaultButton": true
+					"style": "flat",
+					"stroke": "#2B3A55"
 				},
 				"tStatus": {
 					"type": "input",
@@ -544,7 +545,8 @@
 					"events": [
 						"onClick"
 					],
-					"defaultButton": true
+					"style": "flat",
+					"stroke": "#2B3A55"
 				}
 			}
 		}

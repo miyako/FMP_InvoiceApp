@@ -168,7 +168,8 @@
 					"events": [
 						"onClick"
 					],
-					"defaultButton": true
+					"style": "flat",
+					"stroke": "#2B3A55"
 				}
 			}
 		}

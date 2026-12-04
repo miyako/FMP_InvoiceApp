@@ -113,9 +113,12 @@ even where other tooling in the same environment was not.)
   should show. Fix: `style:"toolbar"` (transparent background, plain text
   until hovered) — the labels then render white-on-blue and OCR finds
   them. Default-style buttons rendered near-white with a barely visible
-  label on the same build; explicit styling (`flat` + dark `stroke` for
-  secondaries, `regular` + `defaultButton:true` for primaries) gives
-  guaranteed contrast.
+  label on the same build; explicit styling (`flat` + dark `stroke`) gives
+  guaranteed contrast. Do NOT use `defaultButton:true` for contrast: a
+  default button captures the Return key, so in a data-entry form Return
+  fires the button instead of staying in the text (the 4dform skill
+  documents the interception under checkbox "Return key"). 確認/保存 are
+  flat + dark stroke like the other secondaries.
 - **A single-line input accepts Return unless `multiline:"no"`** — the
   `"automatic"` default lets a short field wrap/accept line breaks; every
   input in the port now sets it explicitly.
