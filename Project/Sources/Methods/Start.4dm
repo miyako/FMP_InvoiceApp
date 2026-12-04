@@ -18,6 +18,12 @@ If (Count parameters=0)
 	return
 End if
 
+// install the menu bar on EVERY worker-1 pass, before any early return:
+// the reuse loop below returns when the window is already open, and a
+// process left without a menu bar has no working menus while no form is
+// displayed (a form's associated menu bar only covers while it shows)
+SET MENU BAR(1)
+
 $title:="適格請求書発行事業者登録番号確認"
 
 ARRAY LONGINT($windows; 0)
@@ -32,7 +38,6 @@ For ($i; 1; Size of array($windows))
 	End if
 End for
 
-SET MENU BAR(1)
 $window:=Open form window("Main"; Plain form window; Horizontally centered; Vertically centered)
 SET WINDOW TITLE($title; $window)
 DIALOG("Main"; $params; *)

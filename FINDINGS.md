@@ -128,3 +128,20 @@ even where other tooling in the same environment was not.)
   in the 4dform skill; the capture showed headers and grid lines but no
   rows). Now set, plus `rowHeight`, `verticalAlign:"middle"` and
   `enterable:false` on the display columns.
+
+## Menu bar pass
+
+- `SET MENU BAR(1)` moved **before** the window-reuse loop in `Start`: the
+  loop's early `return` (window already open) used to skip it, and a
+  process left without a menu bar has no working menus while no form is
+  displayed. Every worker-1 pass now reaches the call.
+- The project had no `menus.json` at all — bar 1 did not exist. Added the
+  standard bar (File/Edit/Mode, standard `action` items, `:xliff:` titles
+  per the 4dproject skill).
+- All four forms now carry `"menuBar": "Menu Bar #1"`: the associated bar
+  activates when a form's window comes to the front (the edit actions of
+  the inputs depend on it), while the process-level call covers the
+  no-form state.
+- Verified by a full launch (no `--skip-onstartup`): `onStartup → SeedData
+  → Start → SET MENU BAR(1)` ran with zero stderr output from the global
+  error handler.
